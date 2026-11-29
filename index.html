@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>サイコロプロンプトメーカー | DICE PROMPT MAKER</title>
+<title>サイコロプロンプトメーカー 衣装専門 | DICE PROMPT MAKER - OUTFIT ONLY</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root{
@@ -23,7 +23,6 @@
     background-size:26px 26px;
   }
   .wrap{ max-width:900px; margin:0 auto; position:relative; }
-  /* ---------- hero ---------- */
   .hero{
     background:rgba(255,255,255,.88); border:2px solid #fff; border-radius:26px;
     box-shadow:var(--shadow); padding:34px 22px 28px; text-align:center; position:relative; overflow:hidden;
@@ -51,27 +50,21 @@
     font-size:13px; font-weight:800; padding:7px 14px; border-radius:999px;
     background:#f6f3ff; border:2px solid var(--line); color:var(--ink);
   }
-  /* ---------- cards ---------- */
   .card{
     background:var(--card); border:2px solid var(--line); border-radius:20px;
     padding:24px 22px; margin-top:24px; box-shadow:var(--shadow); position:relative; overflow:hidden;
   }
-  .card::before{ content:""; position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg,var(--purple),var(--blue)); }
-  .card.look::before{ background:linear-gradient(90deg,var(--pink),var(--purple)); }
-  .card.outfit::before{ background:linear-gradient(90deg,var(--blue),var(--purple)); }
+  .card::before{ content:""; position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg,var(--blue),var(--purple)); }
   .card.result::before{ background:linear-gradient(90deg,var(--pink),var(--blue)); }
   .secHead{ display:flex; align-items:center; gap:12px; margin-bottom:6px; }
   .num{
     flex:none; width:34px; height:34px; border-radius:50%; color:#fff; font-weight:900; font-size:17px;
-    display:flex; align-items:center; justify-content:center; background:linear-gradient(140deg,var(--purple),var(--blue-d));
+    display:flex; align-items:center; justify-content:center; background:linear-gradient(140deg,var(--blue),var(--blue-d));
     box-shadow:0 4px 10px rgba(110,100,190,.35);
   }
-  .look .num{ background:linear-gradient(140deg,var(--pink),var(--pink-d)); }
-  .outfit .num{ background:linear-gradient(140deg,var(--blue),var(--blue-d)); }
   .result .num{ background:linear-gradient(140deg,var(--pink-d),var(--blue-d)); }
   .secHead h2{ font-size:21px; letter-spacing:.03em; }
   .sub{ color:var(--muted); font-size:13.5px; margin:2px 0 16px 46px; line-height:1.7; }
-  /* ---------- gender seg ---------- */
   .seg{ display:flex; gap:10px; flex-wrap:wrap; margin-left:46px; }
   .seg button{
     flex:1; min-width:100px; padding:13px 8px; font-size:16px; font-weight:800;
@@ -80,16 +73,14 @@
   }
   .seg button:active{ transform:scale(.97); }
   .seg button.on{ background:var(--ink); color:#fff; border-color:var(--ink); box-shadow:0 5px 14px rgba(46,46,74,.3); }
-  /* ---------- part rows ---------- */
   .part{
     display:flex; align-items:center; gap:10px; padding:12px 12px; margin-bottom:9px;
     background:#fcfbff; border:2px solid var(--line); border-radius:14px;
   }
   .part .name{
-    flex:none; font-weight:900; font-size:13px; color:#fff; background:var(--purple);
-    padding:6px 10px; border-radius:9px; min-width:76px; text-align:center;
+    flex:none; font-weight:900; font-size:13px; color:#fff; background:var(--blue-d);
+    padding:6px 10px; border-radius:9px; min-width:86px; text-align:center;
   }
-  .look .part .name{ background:var(--pink-d); } .outfit .part .name{ background:var(--blue-d); }
   .part .val{ flex:1; font-size:17px; font-weight:800; min-height:24px; }
   .part .val.empty{ color:#c6c2dc; font-weight:500; font-size:15px; }
   .part .no{
@@ -103,17 +94,15 @@
   }
   .mini:active{ transform:scale(.95); }
   .mini.lock.on{ background:#ffe0ec; border-color:var(--pink); color:#c2437a; }
-  /* ---------- roll buttons ---------- */
   .rollBtn{
     width:100%; padding:17px; font-size:19px; font-weight:900; letter-spacing:.06em;
     border-radius:15px; border:none; cursor:pointer; color:#fff; margin-top:14px;
     box-shadow:0 6px 0 rgba(46,46,74,.22), 0 14px 24px rgba(110,100,190,.22); transition:transform .08s;
   }
   .rollBtn:active{ transform:translateY(4px); box-shadow:0 2px 0 rgba(46,46,74,.22); }
-  .rollBtn.look{ background:linear-gradient(90deg,var(--pink),var(--purple)); }
   .rollBtn.outfit{ background:linear-gradient(90deg,var(--blue),var(--purple)); }
   .rollBtn.all{ background:linear-gradient(90deg,var(--pink-d),var(--purple),var(--blue-d)); font-size:23px; padding:22px; margin-top:0; }
-  /* ---------- summary ---------- */
+  .rollBtn.save{ background:linear-gradient(90deg,var(--pink),var(--purple)); }
   .sumGroup{ font-weight:900; font-size:14px; color:var(--muted); letter-spacing:.14em; margin:16px 0 4px; }
   .sumGroup:first-of-type{ margin-top:4px; }
   .sumRow{
@@ -123,7 +112,6 @@
   .sumRow .k{ color:var(--ink); font-weight:700; }
   .sumRow .v{ font-weight:900; text-align:right; }
   .sumRow .v.none{ color:#c6c2dc; font-weight:500; }
-  /* ---------- outputs ---------- */
   textarea{
     width:100%; min-height:92px; border:2px solid var(--line); border-radius:13px;
     padding:13px; font-size:14px; line-height:1.65; color:var(--ink); background:#fcfbff; resize:vertical;
@@ -141,15 +129,19 @@
     font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px;
     background:#f2efff; border:1.5px solid var(--line); color:var(--ink);
   }
-  .chip b{ color:var(--pink-d); font-weight:900; }
-  .chip.blue b{ color:var(--blue-d); }
+  .chip b{ color:var(--blue-d); font-weight:900; }
   .chip.none{ color:#b9b5d2; background:#faf9ff; }
-  /* ---------- favorites ---------- */
   .favItem{ display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-bottom:1px dashed var(--line); font-size:13px; line-height:1.6; }
   .favItem:last-child{ border-bottom:none; }
   .favItem p{ flex:1; word-break:break-all; }
   .favEmpty{ color:var(--muted); font-size:14px; margin-left:46px; }
-  /* ---------- post & gallery ---------- */
+  .pick{
+    display:none; flex:1; padding:11px 10px; font-size:16px; font-weight:800; color:var(--ink);
+    border:2px solid var(--line); border-radius:11px; background:#fff; min-width:0;
+  }
+  body.selecting .pick{ display:block; }
+  body.selecting .part .val, body.selecting .part .no, body.selecting .part .mini{ display:none; }
+  body.selecting #rollOutfit, body.selecting #rollAllCard{ display:none; }
   .filePick{
     display:block; width:100%; padding:20px; text-align:center; cursor:pointer;
     border:2.5px dashed var(--purple); border-radius:15px; background:#faf8ff;
@@ -161,9 +153,8 @@
     display:flex; align-items:center; gap:10px; padding:10px 12px; margin-bottom:8px;
     background:#fcfbff; border:2px solid var(--line); border-radius:13px;
   }
-  .visRow .vn{ flex:none; font-weight:900; font-size:13px; color:#fff; background:var(--purple); padding:6px 10px; border-radius:9px; min-width:76px; text-align:center; }
+  .visRow .vn{ flex:none; font-weight:900; font-size:13px; color:#fff; background:var(--blue-d); padding:6px 10px; border-radius:9px; min-width:86px; text-align:center; }
   .visRow .vv{ flex:1; font-weight:800; font-size:15.5px; }
-  .visRow .vv.none{ color:#c6c2dc; font-weight:500; }
   .visBtn{
     flex:none; padding:9px 14px; font-size:13.5px; font-weight:900; border-radius:10px; cursor:pointer;
     border:2px solid var(--line); background:#fff; color:var(--muted);
@@ -182,13 +173,12 @@
   }
   .gCopy.done{ background:#2fb37c; }
   .gEmpty{ color:var(--muted); font-size:14.5px; margin-left:46px; line-height:1.8; }
-  @media (max-width:560px){ .gEmpty{ margin-left:0; } }
   footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:32px; line-height:1.9; }
   @media (max-width:560px){
     .card{ padding:19px 15px; }
-    .sub, .seg, .favEmpty{ margin-left:0; }
+    .sub, .seg, .favEmpty, .gEmpty{ margin-left:0; }
     .part{ flex-wrap:wrap; }
-    .part .val{ flex-basis:calc(100% - 90px); font-size:16px; }
+    .part .val{ flex-basis:calc(100% - 100px); font-size:16px; }
     .sumRow{ font-size:15.5px; }
   }
 </style>
@@ -200,69 +190,63 @@
       <div class="die pink" id="die1"><i></i><i></i><i></i><i></i></div>
       <div class="die blue" id="die2"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
-    <h1>サイコロプロンプトメーカー<span class="en">DICE PROMPT MAKER</span></h1>
-    <p class="lead">ボタンを押すだけ。サイコロで「キャラの見た目」と「服装」の<br>PixAI用プロンプトがランダムで作れるよ。</p>
-    <div class="heroChips"><span>見た目サイコロ</span><span>服装サイコロ</span><span>合体コピー</span><span>ロック機能つき</span></div>
+    <h1>サイコロプロンプトメーカー<span class="en">DICE PROMPT MAKER - OUTFIT ONLY</span></h1>
+    <p class="lead">衣装専門版。ボタンを押すだけ。サイコロで「衣装だけ」の<br>PixAI用プロンプトがランダムで作れるよ。</p>
+    <div class="heroChips"><span>衣装サイコロ 全12項目</span><span>ロック機能つき</span><span>合体コピー</span><span>匿名投稿ギャラリー</span></div>
   </header>
 
   <section class="card">
     <div class="secHead"><span class="num">1</span><h2>まず選ぶ</h2></div>
-    <p class="sub">キャラの性別指定。あとから変えたら、結果一覧と完成プロンプトにもすぐ反映されるよ。</p>
+    <p class="sub">衣装の向き。あとから変えたら、結果一覧と完成プロンプトにもすぐ反映されるよ。</p>
     <div class="seg" id="baseSeg">
       <button data-base="" class="on">指定なし</button>
-      <button data-base="1girl, solo,">女の子</button>
-      <button data-base="1boy, solo,">男の子</button>
+      <button data-base="detailed feminine outfit,">女の子用</button>
+      <button data-base="detailed masculine outfit,">男の子用</button>
     </div>
   </section>
 
-  <section class="card look">
-    <div class="secHead"><span class="num">2</span><h2>見た目サイコロ</h2></div>
-    <p class="sub">髪・前髪・目・表情・特徴・雰囲気。気に入った部分はロックすると、振り直しても残るよ。</p>
-    <div id="lookParts"></div>
-    <button class="rollBtn look" id="rollLook">見た目だけ振る</button>
-  </section>
-
-  <section class="card outfit">
-    <div class="secHead"><span class="num">3</span><h2>服装サイコロ</h2></div>
-    <p class="sub">テーマ・形・配色・靴・小物・飾り。見た目はそのまま、服だけ変えたい時に。</p>
-    <div id="outfitParts"></div>
-    <button class="rollBtn outfit" id="rollOutfit">服装だけ振る</button>
-  </section>
-
   <section class="card">
+    <div class="secHead"><span class="num">2</span><h2>衣装サイコロ</h2></div>
+    <p class="sub">テーマから素材・柄・脚まわりまで、衣装だけを細かく決める12項目。気に入った部分はロックすると、振り直しても残るよ。</p>
+    <div class="seg" id="modeSeg" style="margin-left:0; margin-bottom:16px">
+      <button data-mode="dice" class="on">サイコロモード</button>
+      <button data-mode="select">選択モード</button>
+    </div>
+    <div id="outfitParts"></div>
+    <button class="rollBtn outfit" id="rollOutfit">衣装を振る</button>
+  </section>
+
+  <section class="card" id="rollAllCard">
     <button class="rollBtn all" id="rollAll">全部まとめて振る</button>
   </section>
 
   <section class="card result">
-    <div class="secHead"><span class="num">4</span><h2>サイコロ結果一覧</h2></div>
+    <div class="secHead"><span class="num">3</span><h2>サイコロ結果一覧</h2></div>
     <p class="sub">出た目が番号つきで全部わかるよ。右の数字がサイコロの出目番号。</p>
     <div id="summary"></div>
   </section>
 
   <section class="card result">
-    <div class="secHead"><span class="num">5</span><h2>PixAI用プロンプト</h2></div>
+    <div class="secHead"><span class="num">4</span><h2>PixAI用プロンプト</h2></div>
     <p class="sub">プロンプトの下のタグを見ると、どの要素がどこに入っているか確認できるよ。</p>
-    <div class="outHead"><h3>見た目プロンプト</h3><button class="copyBtn" data-copy="outLook">コピー</button></div>
-    <textarea id="outLook" readonly placeholder="サイコロを振るとここに出るよ"></textarea>
-    <div class="chips" id="chipsLook"></div>
-    <div class="outHead"><h3>服装プロンプト</h3><button class="copyBtn" data-copy="outOutfit">コピー</button></div>
+    <div class="outHead"><h3>衣装プロンプト</h3><button class="copyBtn" data-copy="outOutfit">コピー</button></div>
     <textarea id="outOutfit" readonly placeholder="サイコロを振るとここに出るよ"></textarea>
     <div class="chips" id="chipsOutfit"></div>
-    <div class="outHead"><h3>完成プロンプト（見た目＋服装）</h3><button class="copyBtn" data-copy="outAll">コピー</button></div>
-    <textarea id="outAll" readonly style="min-height:126px" placeholder="両方そろうと、PixAIにそのまま貼れる完成版がここに出るよ"></textarea>
+    <div class="outHead"><h3>完成プロンプト（品質指定つき）</h3><button class="copyBtn" data-copy="outAll">コピー</button></div>
+    <textarea id="outAll" readonly style="min-height:126px" placeholder="振ると、PixAIにそのまま貼れる完成版がここに出るよ"></textarea>
     <div class="chips" id="chipsAll"></div>
-    <button class="rollBtn look" id="saveFav" style="margin-top:20px">この完成プロンプトをお気に入りに保存</button>
+    <button class="rollBtn save" id="saveFav" style="margin-top:20px">この完成プロンプトをお気に入りに保存</button>
   </section>
 
   <section class="card">
-    <div class="secHead"><span class="num">6</span><h2>お気に入り</h2></div>
+    <div class="secHead"><span class="num">5</span><h2>お気に入り</h2></div>
     <p class="sub">この端末に保存されるよ。気に入った組み合わせをためておける。</p>
     <div id="favList"><p class="favEmpty">まだないよ。サイコロを振って保存してみてね。</p></div>
   </section>
 
-  <section class="card look">
-    <div class="secHead"><span class="num">7</span><h2>作品を投稿する</h2></div>
-    <p class="sub">完全匿名。名前もIDもいらないし、どこにも表示されないよ。サイコロで作ったイラストを投稿しよう。項目ごとに公開／非公開が選べるよ（非公開にした項目は、ギャラリーでは「非公開」とだけ出る）。</p>
+  <section class="card">
+    <div class="secHead"><span class="num">6</span><h2>作品を投稿する</h2></div>
+    <p class="sub">完全匿名。名前もIDもいらないし、どこにも表示されないよ。この衣装で作ったイラストを投稿しよう。項目ごとに公開／非公開が選べるよ（非公開にした項目は、ギャラリーでは「非公開」とだけ出る）。</p>
     <label class="filePick">イラストを選ぶ<input type="file" id="postFile" accept="image/*"></label>
     <img id="postPreview" alt="">
     <div id="postItems" style="margin-top:16px"></div>
@@ -270,62 +254,19 @@
     <p class="postMsg" id="postMsg"></p>
   </section>
 
-  <section class="card outfit">
-    <div class="secHead"><span class="num">8</span><h2>みんなの作品</h2></div>
+  <section class="card">
+    <div class="secHead"><span class="num">7</span><h2>みんなの作品</h2></div>
     <p class="sub">みんながサイコロで作った作品。ぜんぶ匿名だよ。公開されている項目だけ、プロンプトとしてコピーできる。</p>
     <div id="gallery"><p class="gEmpty">読み込み中…</p></div>
   </section>
 
   <footer>
-    DICE PROMPT MAKER<br>
+    DICE PROMPT MAKER - OUTFIT ONLY<br>
     作：ぱんだ
   </footer>
 </div>
 <script>
-const QUALITY = "masterpiece, best quality, highly detailed, beautiful detailed eyes, detailed face, ";
-const LOOK = [
- { id:"hairColor", name:"髪の色", options:[
-   ["真っ黒","black hair"],["銀白色","silver white hair"],["パステルピンク","pastel pink hair"],
-   ["水色","light blue hair"],["ラベンダー紫","lavender purple hair"],["金髪","blonde hair"],
-   ["茶髪","brown hair"],["赤髪","red hair"],["ミントグリーン","mint green hair"],
-   ["紺色","navy blue hair"],["アッシュグレー","ash gray hair"],["ピンクと水色のグラデーション","gradient hair, pink hair fading to light blue hair"]
- ]},
- { id:"hairStyle", name:"髪型", options:[
-   ["ロングストレート","long straight hair"],["ツインテール","twin tails"],["ポニーテール","ponytail"],
-   ["ボブカット","bob cut"],["姫カット","hime cut"],["お団子ヘア","hair bun"],
-   ["縦ロール","drill hair"],["ショートヘア","short hair"],["ゆる巻きロング","long wavy hair"],
-   ["サイドポニー","side ponytail"],["三つ編み","braided hair"],["ハーフツイン","half twin tails"]
- ]},
- { id:"bangs", name:"前髪", options:[
-   ["ぱっつん前髪","blunt bangs"],["センター分け","center-parted bangs"],["シースルー前髪","see-through bangs"],
-   ["サイド分け","side-parted bangs"],["アシメ前髪","asymmetrical bangs"],["斜め前髪","diagonal bangs"],
-   ["薄め前髪","thin bangs"],["かき上げ前髪","swept-back bangs, exposed forehead"]
- ]},
- { id:"eyeColor", name:"目の色", options:[
-   ["赤い目","red eyes"],["青い目","blue eyes"],["紫の目","purple eyes"],["金色の目","golden eyes"],
-   ["緑の目","green eyes"],["ピンクの目","pink eyes"],["グレーの目","gray eyes"],["茶色の目","brown eyes"],
-   ["オッドアイ（赤と青）","heterochromia, one red eye and one blue eye"],["アクア色の目","aqua eyes"],
-   ["琥珀色の目","amber eyes"],["黒い目","black eyes"]
- ]},
- { id:"expression", name:"表情", options:[
-   ["笑顔","smile"],["真顔でクール","serious expression, cool expression"],["眠そう","sleepy expression, half-closed eyes"],
-   ["驚いた顔","surprised expression"],["照れ顔","blushing, embarrassed expression"],["ドヤ顔","smug expression"],
-   ["無表情","emotionless expression"],["ウインク","wink"],["泣きそうな目","teary eyes"],
-   ["むっとした顔","pout, slightly angry"],["やさしい微笑み","gentle smile"],["いたずらっぽい笑み","mischievous grin"]
- ]},
- { id:"feature", name:"特徴", options:[
-   ["獣耳","animal ears"],["小さな角","small horns"],["天使の輪","halo above head"],["元気なアホ毛","ahoge"],
-   ["眼帯","eyepatch"],["眼鏡","glasses"],["小さな牙","small fang"],["目の下のほくろ","mole under eye"],
-   ["エルフ耳","pointed elf ears"],["小さな羽","small wings on back"],["しっぽ","tail"],
-   ["星型の瞳","star-shaped pupils"]
- ]},
- { id:"vibe", name:"雰囲気", options:[
-   ["クール","cool atmosphere"],["甘くて可愛い","sweet and cute atmosphere"],["ミステリアス","mysterious atmosphere"],
-   ["上品でエレガント","elegant atmosphere"],["元気いっぱい","energetic atmosphere"],["ダーク","dark atmosphere"],
-   ["無垢で清楚","innocent atmosphere"],["高貴でロイヤル","royal atmosphere"],["夢見るような","dreamy atmosphere"],
-   ["スポーティ","sporty atmosphere"],["ゴシック","gothic atmosphere"],["天使みたいに清らか","angelic atmosphere"]
- ]}
-];
+const QUALITY = "masterpiece, best quality, highly detailed outfit, detailed clothing design, intricate clothing details, ";
 const OUTFIT = [
  { id:"theme", name:"テーマ", options:[
    ["ロリータ","lolita fashion"],["メイド","maid"],["学園制服","school uniform"],["軍服風","military-style outfit"],
@@ -334,11 +275,29 @@ const OUTFIT = [
    ["ロイヤル","royal outfit"],["ストリート系","street fashion"],["ファンタジー冒険者","fantasy adventurer outfit"],
    ["チャイナ風","chinese-style outfit"]
  ]},
- { id:"shape", name:"衣装の形", options:[
-   ["ワンピース型","one-piece dress"],["ジャケット＋スカート","jacket and skirt set"],["ブラウス＋スカート","blouse and skirt set"],
-   ["パンツスタイル","pants outfit"],["ローブ型","long robe"],["制服型","uniform-style outfit"],
-   ["重ね着レイヤード","layered outfit"],["ノースリーブワンピ","sleeveless dress"],["ロングコート型","long coat outfit"],
-   ["エプロン付き","outfit with an apron"],["ミニスカート型","short skirt outfit"],["ロングスカート型","long skirt outfit"]
+ { id:"tops", name:"トップス", options:[
+   ["フリルブラウス","frilled blouse"],["セーラー襟トップス","sailor collar top"],["軍服風ジャケット","military-style jacket"],
+   ["ブレザー","blazer"],["パーカー","hoodie"],["着物風トップス","kimono-style top"],["ニットセーター","knit sweater"],
+   ["フリルシャツ","frilled shirt"],["コルセットトップス","corset top"],["チャイナ風トップス","chinese-style top"],
+   ["ローブ風の羽織","robe-like overgarment"],["ベスト＋シャツ","vest over a shirt"]
+ ]},
+ { id:"bottoms", name:"ボトムス", options:[
+   ["プリーツスカート","pleated skirt"],["フレアスカート","flared skirt"],["ロングスカート","long skirt"],
+   ["ミニスカート","mini skirt"],["ショートパンツ","shorts"],["ロングパンツ","long pants"],
+   ["袴風ボトムス","hakama-style bottoms"],["レース重ねスカート","layered lace skirt"],["マーメイドスカート","mermaid skirt"],
+   ["ボリュームスカート","voluminous pannier skirt"],["スリットスカート","slit skirt"],["キュロット","culottes"]
+ ]},
+ { id:"shape", name:"形・シルエット", options:[
+   ["ワンピース型","one-piece dress silhouette"],["セパレート型","separate top and bottom silhouette"],["ジャケット＋スカートのセット","jacket and skirt set silhouette"],
+   ["エプロン重ね型","apron layered silhouette"],["ロングコート型","long coat silhouette"],["ケープ付き","silhouette with a cape"],
+   ["パンツスーツ型","pantsuit silhouette"],["ドレス＋ボレロ","dress with a bolero jacket"],["重ね着レイヤード","layered silhouette"],
+   ["制服セット型","uniform set silhouette"]
+ ]},
+ { id:"sleeve", name:"袖と襟元", options:[
+   ["パフスリーブ＋丸襟","puff sleeves and a round collar"],["長袖＋ハイネック","long sleeves and a high neckline"],["ノースリーブ＋首元リボン","sleeveless with a ribbon at the neck"],
+   ["フリル袖＋レース襟","frilled sleeves and a lace collar"],["オフショルダー","off-shoulder design"],["着物風の広い袖","wide kimono-style sleeves"],
+   ["ベルスリーブ","bell sleeves"],["半袖＋セーラー襟","short sleeves and a sailor collar"],["袖なし＋チョーカー風の襟","sleeveless with a choker-style collar"],
+   ["ロングスリーブ＋フリルカフス","long sleeves with frilled cuffs"]
  ]},
  { id:"color", name:"配色", options:[
    ["白×水色","white and light blue color scheme"],["黒×赤","black and red color scheme"],["パステルピンク×白","pastel pink and white color scheme"],
@@ -346,115 +305,148 @@ const OUTFIT = [
    ["ミント×白","mint green and white color scheme"],["モノクロ","black and white monochrome color scheme"],["赤×黒","red and black color scheme"],
    ["ラベンダー×銀","lavender and silver color scheme"],["クリーム×茶","cream and brown color scheme"],["エメラルド×金","emerald green and gold color scheme"]
  ]},
+ { id:"material", name:"素材", options:[
+   ["レース素材","lace fabric"],["サテン","satin fabric"],["ベルベット","velvet fabric"],["シフォン","chiffon fabric"],
+   ["レザー","leather"],["デニム","denim fabric"],["ニット素材","knit fabric"],["シルク風","silk-like fabric"],
+   ["チュール","tulle fabric"],["コットン","cotton fabric"],["メタリック素材","metallic fabric"],["オーガンジー","organza fabric"]
+ ]},
+ { id:"pattern", name:"柄", options:[
+   ["無地","solid color, no pattern"],["チェック柄","plaid pattern"],["ストライプ柄","striped pattern"],["ドット柄","polka dot pattern"],
+   ["花柄","floral pattern"],["星柄","star pattern"],["ハート柄","heart pattern"],["アーガイル柄","argyle pattern"],
+   ["バラ柄","rose pattern"],["月と星の柄","moon and star pattern"],["レース柄プリント","lace print pattern"],["グラデーション柄","gradient pattern"]
+ ]},
  { id:"shoes", name:"靴", options:[
    ["メリージェーン","mary janes"],["編み上げブーツ","lace-up boots"],["ヒール","high heels"],["スニーカー","sneakers"],
    ["ローファー","loafers"],["ロングブーツ","thigh-high boots"],["リボンパンプス","ribbon pumps"],
    ["厚底シューズ","platform shoes"],["サンダル","sandals"],["ミリタリーブーツ","combat boots"]
  ]},
+ { id:"legwear", name:"靴下・脚まわり", options:[
+   ["ニーハイソックス","thigh-high stockings"],["フリルソックス","frilled socks"],["網タイツ","fishnet tights"],["白タイツ","white tights"],
+   ["黒タイツ","black tights"],["レースソックス","lace socks"],["ルーズソックス","loose socks"],["ストライプソックス","striped socks"],
+   ["素足＋アンクレット","bare legs with an anklet"],["レッグウォーマー","leg warmers"]
+ ]},
  { id:"accessory", name:"小物", options:[
    ["大きなリボン","large ribbon bow"],["レースのヘッドドレス","lace headdress"],["チョーカー","choker"],
-   ["手袋","gloves"],["ニーハイソックス","thigh-high stockings"],["フリルソックス","frilled socks"],
-   ["小さなバッグ","small handbag"],["宝石のブローチ","gem brooch"],["ヘアクリップ","hair clips"],
-   ["イヤリング","earrings"],["ベルト","belt"],["日傘","parasol"]
+   ["手袋","gloves"],["小さなバッグ","small handbag"],["宝石のブローチ","gem brooch"],["ヘアクリップ","hair clips"],
+   ["イヤリング","earrings"],["ベルト","belt"],["日傘","parasol"],["ポケットウォッチ","pocket watch"],["リボンタイ","ribbon tie"]
  ]},
  { id:"detail", name:"飾り・質感", options:[
    ["レースたっぷり","intricate lace trim"],["フリルたっぷり","lots of frills"],["刺繍入り","detailed embroidery"],
    ["金の縁取り","gold trim"],["ハートモチーフ","heart motifs"],["星モチーフ","star motifs"],
-   ["リボン飾りいっぱい","many ribbon details"],["段々スカート","layered skirt"],["パフスリーブ","puff sleeves"],
-   ["編み上げコルセット風","corset-style lacing"],["パールの飾り","pearl details"],["チェック柄","plaid pattern"]
+   ["リボン飾りいっぱい","many ribbon details"],["段々スカート","layered skirt"],["パフスリーブ風の膨らみ","puffy sleeve details"],
+   ["編み上げコルセット風","corset-style lacing"],["パールの飾り","pearl details"],["フリル裾","frilled hem"]
  ]}
 ];
 
-const GENDERS = { "": {label:"指定なし", disp:"― ： 指定なし"}, "1girl, solo,": {label:"女性", disp:"1 ： 女性"}, "1boy, solo,": {label:"男性", disp:"2 ： 男性"} };
-const state = { base:"", look:{}, outfit:{}, locks:{} };
+const TARGETS = { "": {label:"指定なし", disp:"― ： 指定なし"}, "detailed feminine outfit,": {label:"女の子用", disp:"1 ： 女の子用"}, "detailed masculine outfit,": {label:"男の子用", disp:"2 ： 男の子用"} };
+const state = { base:"", outfit:{}, locks:{}, mode:"dice" };
 function rollIdx(arr){ return Math.floor(Math.random()*arr.length); }
 
-function buildParts(list, mountId, group){
-  const mount = document.getElementById(mountId);
-  list.forEach(cat=>{
+function buildParts(){
+  const mount = document.getElementById("outfitParts");
+  OUTFIT.forEach(cat=>{
     const row = document.createElement("div"); row.className = "part";
-    row.innerHTML = '<span class="name"></span><span class="val empty">まだ振ってない</span>' +
+    row.innerHTML = '<span class="name"></span><span class="val empty">まだ決まってない</span>' +
       '<span class="no">No.―</span><button class="mini lock">ロック</button><button class="mini reroll">振り直す</button>';
     row.querySelector(".name").textContent = cat.name;
-    const key = group + ":" + cat.id;
+    const sel = document.createElement("select"); sel.className = "pick";
+    const ph = document.createElement("option"); ph.value = "-1"; ph.textContent = "未選択"; sel.appendChild(ph);
+    cat.options.forEach((o, i)=>{ const op = document.createElement("option"); op.value = String(i); op.textContent = (i + 1) + " ： " + o[0]; sel.appendChild(op); });
+    sel.addEventListener("change", ()=>{
+      const i = parseInt(sel.value, 10);
+      if(i < 0){ clearCat(cat); } else { setCat(cat, { j: cat.options[i][0], e: cat.options[i][1], n: i + 1 }); }
+      updateOutputs();
+    });
+    row.insertBefore(sel, row.querySelector(".no"));
+    const key = "outfit:" + cat.id;
     row.querySelector(".lock").addEventListener("click", e=>{
       state.locks[key] = !state.locks[key];
       e.target.classList.toggle("on", !!state.locks[key]);
       e.target.textContent = state.locks[key] ? "ロック中" : "ロック";
     });
-    row.querySelector(".reroll").addEventListener("click", ()=> rollOne(group, cat));
+    row.querySelector(".reroll").addEventListener("click", ()=> rollOne(cat));
     mount.appendChild(row);
     cat._valEl = row.querySelector(".val");
     cat._noEl = row.querySelector(".no");
+    cat._selEl = sel;
   });
 }
-function setCat(group, cat, chosen){
-  state[group][cat.id] = chosen;
+function setCat(cat, chosen){
+  state.outfit[cat.id] = chosen;
   cat._valEl.textContent = chosen.j;
   cat._valEl.classList.remove("empty");
   cat._noEl.textContent = "No." + chosen.n;
   cat._noEl.classList.add("hit");
+  cat._selEl.value = String(chosen.n - 1);
 }
-function rollOne(group, cat){
+function clearCat(cat){
+  delete state.outfit[cat.id];
+  cat._valEl.textContent = "まだ決まってない";
+  cat._valEl.classList.add("empty");
+  cat._noEl.textContent = "No.―";
+  cat._noEl.classList.remove("hit");
+  cat._selEl.value = "-1";
+}
+function rollOne(cat){
   const i = rollIdx(cat.options);
-  setCat(group, cat, { j: cat.options[i][0], e: cat.options[i][1], n: i + 1 });
+  setCat(cat, { j: cat.options[i][0], e: cat.options[i][1], n: i + 1 });
   updateOutputs();
 }
-function rollGroup(group, list){
-  list.forEach(cat=>{ if(!state.locks[group + ":" + cat.id]) rollOne(group, cat); });
+function rollAll(){
+  OUTFIT.forEach(cat=>{ if(!state.locks["outfit:" + cat.id]) rollOne(cat); });
   updateOutputs();
 }
-function promptOf(group, list){
-  return list.map(c=> state[group][c.id]).filter(Boolean).map(o=>o.e).join(", ");
+function promptOf(){
+  return OUTFIT.map(c=> state.outfit[c.id]).filter(Boolean).map(o=>o.e).join(", ");
 }
-function chipsOf(group, list, blue){
-  return list.map(c=>{
-    const v = state[group][c.id];
+function chipsOf(){
+  return OUTFIT.map(c=>{
+    const v = state.outfit[c.id];
     if(!v) return '<span class="chip none">' + c.name + ' ： まだ</span>';
-    return '<span class="chip' + (blue ? " blue" : "") + '"><b>' + c.name + '</b> ： ' + v.e + '</span>';
+    return '<span class="chip"><b>' + c.name + '</b> ： ' + v.e + '</span>';
   }).join("");
 }
 function sumRow(k, v, none){
   return '<div class="sumRow"><span class="k">' + k + '</span><span class="v' + (none ? " none" : "") + '">' + v + '</span></div>';
 }
 function renderSummary(){
-  const g = GENDERS[state.base] || GENDERS[""];
-  let h = sumRow("性別", g.disp, false);
-  h += '<div class="sumGroup">見た目</div>';
-  LOOK.forEach(c=>{ const v = state.look[c.id]; h += sumRow(c.name, v ? (v.n + " ： " + v.j) : "まだ振ってない", !v); });
-  h += '<div class="sumGroup">服装</div>';
-  OUTFIT.forEach(c=>{ const v = state.outfit[c.id]; h += sumRow(c.name, v ? (v.n + " ： " + v.j) : "まだ振ってない", !v); });
+  const t = TARGETS[state.base] || TARGETS[""];
+  let h = sumRow("向き", t.disp, false);
+  h += '<div class="sumGroup">衣装</div>';
+  OUTFIT.forEach(c=>{ const v = state.outfit[c.id]; h += sumRow(c.name, v ? (v.n + " ： " + v.j) : "まだ決まってない", !v); });
   document.getElementById("summary").innerHTML = h;
 }
 function updateOutputs(){
-  const look = promptOf("look", LOOK);
-  const outfit = promptOf("outfit", OUTFIT);
-  document.getElementById("outLook").value = look;
+  const outfit = promptOf();
   document.getElementById("outOutfit").value = outfit;
-  const both = [look, outfit].filter(Boolean).join(", ");
-  document.getElementById("outAll").value = both ? (QUALITY + state.base + (state.base ? " " : "") + both) : "";
-  document.getElementById("chipsLook").innerHTML = chipsOf("look", LOOK, false);
-  document.getElementById("chipsOutfit").innerHTML = chipsOf("outfit", OUTFIT, true);
+  document.getElementById("outAll").value = outfit ? (QUALITY + (state.base ? state.base + " " : "detailed outfit, ") + outfit) : "";
+  document.getElementById("chipsOutfit").innerHTML = chipsOf();
   let all = '<span class="chip"><b>品質</b> ： masterpiece, best quality ...</span>';
-  const g = GENDERS[state.base];
-  if(state.base && g) all += '<span class="chip"><b>性別</b> ： ' + state.base.replace(/,$/,"") + '</span>';
-  all += chipsOf("look", LOOK, false) + chipsOf("outfit", OUTFIT, true);
+  const t = TARGETS[state.base];
+  if(t) all += '<span class="chip"><b>向き</b> ： ' + (state.base ? state.base.replace(/,$/,"") : "detailed outfit") + '</span>';
+  all += chipsOf();
   document.getElementById("chipsAll").innerHTML = all;
   renderSummary();
-  try{ localStorage.setItem("dicePromptMakerV2", JSON.stringify({base:state.base, look:state.look, outfit:state.outfit})); }catch(e){}
+  try{ localStorage.setItem("dicePromptMakerV3", JSON.stringify({base:state.base, outfit:state.outfit, mode:state.mode})); }catch(e){}
 }
 function animateDice(done){
   const d1 = document.getElementById("die1"), d2 = document.getElementById("die2");
   d1.classList.add("rolling"); d2.classList.add("rolling");
   setTimeout(()=>{ d1.classList.remove("rolling"); d2.classList.remove("rolling"); done && done(); }, 450);
 }
-document.getElementById("rollLook").addEventListener("click", ()=> animateDice(()=> rollGroup("look", LOOK)));
-document.getElementById("rollOutfit").addEventListener("click", ()=> animateDice(()=> rollGroup("outfit", OUTFIT)));
-document.getElementById("rollAll").addEventListener("click", ()=> animateDice(()=>{ rollGroup("look", LOOK); rollGroup("outfit", OUTFIT); }));
+document.getElementById("rollOutfit").addEventListener("click", ()=> animateDice(rollAll));
+document.getElementById("rollAll").addEventListener("click", ()=> animateDice(rollAll));
 document.getElementById("baseSeg").addEventListener("click", e=>{
   const b = e.target.closest("button"); if(!b) return;
   document.querySelectorAll("#baseSeg button").forEach(x=>x.classList.remove("on"));
   b.classList.add("on"); state.base = b.dataset.base; updateOutputs();
+});
+document.getElementById("modeSeg").addEventListener("click", e=>{
+  const b = e.target.closest("button"); if(!b) return;
+  document.querySelectorAll("#modeSeg button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); state.mode = b.dataset.mode;
+  document.body.classList.toggle("selecting", state.mode === "select");
+  updateOutputs();
 });
 document.querySelectorAll("[data-copy]").forEach(btn=>{
   btn.addEventListener("click", async ()=>{
@@ -483,32 +475,23 @@ function renderFavs(){
 }
 document.getElementById("saveFav").addEventListener("click", e=>{
   const v = document.getElementById("outAll").value;
-  if(!v){ e.target.textContent = "先にサイコロを振ってね"; setTimeout(()=>e.target.textContent="この完成プロンプトをお気に入りに保存", 1300); return; }
+  if(!v){ e.target.textContent = "先に衣装を決めてね"; setTimeout(()=>e.target.textContent="この完成プロンプトをお気に入りに保存", 1300); return; }
   const a = getFavs(); a.unshift(v); localStorage.setItem("dicePromptFavsV1", JSON.stringify(a.slice(0,30))); renderFavs();
   e.target.textContent = "保存した"; setTimeout(()=>e.target.textContent="この完成プロンプトをお気に入りに保存", 1300);
 });
-buildParts(LOOK, "lookParts", "look");
-buildParts(OUTFIT, "outfitParts", "outfit");
-function norm(v){
-  if(!v) return null;
-  if(Array.isArray(v)) return { j:v[0], e:v[1], n:0 };
-  return v;
-}
+buildParts();
 (function restore(){
   try{
-    let saved = JSON.parse(localStorage.getItem("dicePromptMakerV2") || "null");
-    if(!saved) saved = JSON.parse(localStorage.getItem("dicePromptMakerV1") || "null");
+    const saved = JSON.parse(localStorage.getItem("dicePromptMakerV3") || "null");
     if(saved){
       state.base = saved.base || "";
       document.querySelectorAll("#baseSeg button").forEach(x=> x.classList.toggle("on", x.dataset.base === state.base));
-      [["look", LOOK, saved.look], ["outfit", OUTFIT, saved.outfit]].forEach(([gname, list, data])=>{
-        if(!data) return;
-        list.forEach(cat=>{
-          const v = norm(data[cat.id]); if(!v) return;
-          if(!v.n){ const i = cat.options.findIndex(o=>o[0]===v.j); v.n = i >= 0 ? i + 1 : 0; }
-          setCat(gname, cat, v);
-        });
-      });
+      if(saved.outfit) OUTFIT.forEach(cat=>{ const v = saved.outfit[cat.id]; if(v) setCat(cat, v); });
+      if(saved.mode === "select"){
+        state.mode = "select";
+        document.body.classList.add("selecting");
+        document.querySelectorAll("#modeSeg button").forEach(x=> x.classList.toggle("on", x.dataset.mode === "select"));
+      }
     }
   }catch(e){}
   updateOutputs();
@@ -520,14 +503,14 @@ renderFavs();
 const SB_URL = "https://ygmywxttbckoqzstbklk.supabase.co";
 const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlnbXl3eHR0YmNrb3F6c3Ria2xrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1ODkyMzUsImV4cCI6MjExMTE2NTIzNX0.RTxSY8daHZHK9CSL17aN5DaXS7PdjQCcT-46ZItCPyk";
 const SB_HEADERS = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY };
+const GALLERY_QUALITY = "masterpiece, best quality, highly detailed outfit, detailed clothing design, intricate clothing details, ";
 const postVis = {};
 let postBlob = null;
 
 function currentItems(){
   const items = [];
-  const g = GENDERS[state.base];
-  if(state.base && g) items.push({ key:"gender", name:"性別", value:g.label, en:state.base.replace(/,$/,"") });
-  LOOK.forEach(c=>{ const v = state.look[c.id]; if(v) items.push({ key:"look:"+c.id, name:c.name, value:v.j, en:v.e }); });
+  const t = TARGETS[state.base];
+  if(state.base && t) items.push({ key:"target", name:"向き", value:t.label, en:state.base.replace(/,$/,"") });
   OUTFIT.forEach(c=>{ const v = state.outfit[c.id]; if(v) items.push({ key:"outfit:"+c.id, name:c.name, value:v.j, en:v.e }); });
   return items;
 }
@@ -535,7 +518,7 @@ function buildPostItems(){
   const mount = document.getElementById("postItems");
   const items = currentItems();
   if(!items.length){
-    mount.innerHTML = '<p class="favEmpty" style="margin-left:0">まだサイコロを振ってないから、項目は空っぽだよ。先に振ると、その結果がここに出て、公開／非公開が選べるようになる。</p>';
+    mount.innerHTML = '<p class="favEmpty" style="margin-left:0">まだ衣装が決まってないから、項目は空っぽだよ。先にサイコロか選択で決めると、その結果がここに出て、公開／非公開が選べるようになる。</p>';
     return;
   }
   mount.innerHTML = "";
@@ -630,7 +613,7 @@ async function loadGallery(){
       const chips = document.createElement("div"); chips.className = "chips"; chips.style.marginTop = "0";
       (p.items || []).forEach(it=>{
         const s = document.createElement("span");
-        if(it.pub){ s.className = "chip"; s.innerHTML = ""; const b = document.createElement("b"); b.textContent = it.name; s.appendChild(b); s.appendChild(document.createTextNode(" ： " + it.value)); }
+        if(it.pub){ s.className = "chip"; const b = document.createElement("b"); b.textContent = it.name; s.appendChild(b); s.appendChild(document.createTextNode(" ： " + it.value)); }
         else { s.className = "chip none"; s.textContent = it.name + " ： 非公開"; }
         chips.appendChild(s);
       });
@@ -639,7 +622,7 @@ async function loadGallery(){
       if(pubEn.length){
         const cp = document.createElement("button"); cp.className = "gCopy"; cp.textContent = "公開分だけプロンプトをコピー";
         cp.addEventListener("click", async ()=>{
-          try{ await navigator.clipboard.writeText(QUALITY + pubEn.join(", ")); }catch(e){}
+          try{ await navigator.clipboard.writeText(GALLERY_QUALITY + pubEn.join(", ")); }catch(e){}
           cp.textContent = "コピーした"; cp.classList.add("done");
           setTimeout(()=>{ cp.textContent = "公開分だけプロンプトをコピー"; cp.classList.remove("done"); }, 1400);
         });
