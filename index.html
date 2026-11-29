@@ -7,108 +7,173 @@
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   :root{
-    --pink:#ff8fb5; --blue:#7ec8f7; --purple:#b79cff;
-    --ink:#33334d; --muted:#7a7a96; --card:#ffffff;
-    --line:#e6e2f5;
+    --pink:#ff7fab; --pink-d:#e7548c; --blue:#5db9f5; --blue-d:#2f8fdd;
+    --purple:#a58cff; --ink:#2e2e4a; --muted:#83839e; --card:#ffffff; --line:#e7e2f6;
+    --shadow:0 14px 34px rgba(110,100,190,.14);
   }
   body{
     font-family:"Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;
-    color:var(--ink);
-    background:linear-gradient(160deg,#ffeef6 0%,#eef7ff 55%,#f3efff 100%);
-    min-height:100vh; padding:20px 14px 60px;
+    color:var(--ink); min-height:100vh; padding:26px 14px 64px;
+    background:linear-gradient(165deg,#ffeef6 0%,#edf7ff 52%,#f2efff 100%);
+    position:relative;
   }
-  .wrap{ max-width:880px; margin:0 auto; }
-  header{ text-align:center; padding:26px 10px 8px; }
-  .diceRow{ display:flex; justify-content:center; gap:14px; margin-bottom:14px; }
+  body::before{
+    content:""; position:fixed; inset:0; pointer-events:none;
+    background-image:radial-gradient(rgba(150,140,220,.16) 2px, transparent 2.6px);
+    background-size:26px 26px;
+  }
+  .wrap{ max-width:900px; margin:0 auto; position:relative; }
+  /* ---------- hero ---------- */
+  .hero{
+    background:rgba(255,255,255,.88); border:2px solid #fff; border-radius:26px;
+    box-shadow:var(--shadow); padding:34px 22px 28px; text-align:center; position:relative; overflow:hidden;
+  }
+  .hero::before{
+    content:""; position:absolute; top:0; left:0; right:0; height:8px;
+    background:linear-gradient(90deg,var(--pink),var(--purple),var(--blue));
+  }
+  .diceRow{ display:flex; justify-content:center; gap:16px; margin:6px 0 16px; }
   .die{
-    width:52px;height:52px;background:#fff;border:3px solid var(--ink);
-    border-radius:12px; display:grid; grid-template-columns:1fr 1fr; place-items:center;
-    padding:9px; box-shadow:4px 4px 0 rgba(51,51,77,.18);
+    width:60px;height:60px;background:linear-gradient(150deg,#fff,#f4f1ff);
+    border:3px solid var(--ink); border-radius:15px; padding:10px;
+    display:grid; grid-template-columns:1fr 1fr; place-items:center;
+    box-shadow:5px 6px 0 rgba(46,46,74,.20);
   }
-  .die i{ width:9px;height:9px;border-radius:50%;background:var(--ink); display:block; }
-  .die.pink i{ background:var(--pink); } .die.blue i{ background:var(--blue); }
+  .die i{ width:10px;height:10px;border-radius:50%;background:var(--ink); display:block; }
+  .die.pink i{ background:var(--pink-d); } .die.blue i{ background:var(--blue-d); }
   .die.rolling{ animation:shake .12s infinite; }
-  @keyframes shake{ 0%{transform:rotate(-7deg)} 50%{transform:rotate(6deg) translateY(-3px)} 100%{transform:rotate(-5deg)} }
-  h1{ font-size:clamp(24px,6vw,40px); letter-spacing:.06em; }
-  h1 .en{ display:block; font-size:clamp(11px,3vw,14px); letter-spacing:.42em; color:var(--muted); margin-top:6px; }
-  .lead{ margin-top:12px; color:var(--muted); font-size:15px; line-height:1.7; }
+  @keyframes shake{ 0%{transform:rotate(-8deg)} 50%{transform:rotate(7deg) translateY(-4px)} 100%{transform:rotate(-6deg)} }
+  h1{ font-size:clamp(26px,6.4vw,44px); letter-spacing:.05em; line-height:1.25; }
+  h1 .en{ display:block; font-size:clamp(11px,3vw,14px); letter-spacing:.46em; color:var(--muted); margin-top:8px; font-weight:700; }
+  .lead{ margin-top:14px; color:var(--muted); font-size:15px; line-height:1.8; }
+  .heroChips{ display:flex; justify-content:center; gap:8px; flex-wrap:wrap; margin-top:16px; }
+  .heroChips span{
+    font-size:13px; font-weight:800; padding:7px 14px; border-radius:999px;
+    background:#f6f3ff; border:2px solid var(--line); color:var(--ink);
+  }
+  /* ---------- cards ---------- */
   .card{
-    background:var(--card); border:2px solid var(--line); border-radius:18px;
-    outline:1px solid #fff; outline-offset:-6px;
-    padding:20px; margin-top:22px; box-shadow:0 8px 24px rgba(120,110,180,.10);
+    background:var(--card); border:2px solid var(--line); border-radius:20px;
+    padding:24px 22px; margin-top:24px; box-shadow:var(--shadow); position:relative; overflow:hidden;
   }
-  .card h2{ font-size:20px; margin-bottom:4px; }
-  .card .sub{ color:var(--muted); font-size:13px; margin-bottom:14px; }
-  .seg{ display:flex; gap:8px; flex-wrap:wrap; }
+  .card::before{ content:""; position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(90deg,var(--purple),var(--blue)); }
+  .card.look::before{ background:linear-gradient(90deg,var(--pink),var(--purple)); }
+  .card.outfit::before{ background:linear-gradient(90deg,var(--blue),var(--purple)); }
+  .card.result::before{ background:linear-gradient(90deg,var(--pink),var(--blue)); }
+  .secHead{ display:flex; align-items:center; gap:12px; margin-bottom:6px; }
+  .num{
+    flex:none; width:34px; height:34px; border-radius:50%; color:#fff; font-weight:900; font-size:17px;
+    display:flex; align-items:center; justify-content:center; background:linear-gradient(140deg,var(--purple),var(--blue-d));
+    box-shadow:0 4px 10px rgba(110,100,190,.35);
+  }
+  .look .num{ background:linear-gradient(140deg,var(--pink),var(--pink-d)); }
+  .outfit .num{ background:linear-gradient(140deg,var(--blue),var(--blue-d)); }
+  .result .num{ background:linear-gradient(140deg,var(--pink-d),var(--blue-d)); }
+  .secHead h2{ font-size:21px; letter-spacing:.03em; }
+  .sub{ color:var(--muted); font-size:13.5px; margin:2px 0 16px 46px; line-height:1.7; }
+  /* ---------- gender seg ---------- */
+  .seg{ display:flex; gap:10px; flex-wrap:wrap; margin-left:46px; }
   .seg button{
-    flex:1; min-width:96px; padding:12px 8px; font-size:16px; font-weight:700;
-    background:#f6f4ff; color:var(--ink); border:2px solid var(--line); border-radius:12px; cursor:pointer;
+    flex:1; min-width:100px; padding:13px 8px; font-size:16px; font-weight:800;
+    background:#f7f5ff; color:var(--ink); border:2px solid var(--line); border-radius:13px; cursor:pointer;
+    transition:transform .08s;
   }
-  .seg button.on{ background:var(--ink); color:#fff; border-color:var(--ink); }
+  .seg button:active{ transform:scale(.97); }
+  .seg button.on{ background:var(--ink); color:#fff; border-color:var(--ink); box-shadow:0 5px 14px rgba(46,46,74,.3); }
+  /* ---------- part rows ---------- */
   .part{
-    display:flex; align-items:center; gap:10px; padding:11px 0; border-bottom:1px dashed var(--line);
+    display:flex; align-items:center; gap:10px; padding:12px 12px; margin-bottom:9px;
+    background:#fcfbff; border:2px solid var(--line); border-radius:14px;
   }
-  .part:last-child{ border-bottom:none; }
-  .part .name{ width:86px; flex:none; font-weight:700; font-size:14px; color:var(--muted); }
-  .part .val{ flex:1; font-size:17px; font-weight:700; min-height:24px; }
-  .part .val.empty{ color:#c3c0d8; font-weight:400; }
+  .part .name{
+    flex:none; font-weight:900; font-size:13px; color:#fff; background:var(--purple);
+    padding:6px 10px; border-radius:9px; min-width:76px; text-align:center;
+  }
+  .look .part .name{ background:var(--pink-d); } .outfit .part .name{ background:var(--blue-d); }
+  .part .val{ flex:1; font-size:17px; font-weight:800; min-height:24px; }
+  .part .val.empty{ color:#c6c2dc; font-weight:500; font-size:15px; }
+  .part .no{
+    flex:none; font-size:12px; font-weight:900; color:var(--muted); background:#fff;
+    border:2px solid var(--line); border-radius:999px; padding:4px 9px; min-width:52px; text-align:center;
+  }
+  .part .no.hit{ color:var(--pink-d); border-color:var(--pink); background:#fff0f6; }
   .mini{
-    flex:none; padding:8px 10px; font-size:13px; font-weight:700; border-radius:10px; cursor:pointer;
+    flex:none; padding:9px 11px; font-size:13px; font-weight:800; border-radius:10px; cursor:pointer;
     border:2px solid var(--line); background:#fff; color:var(--ink);
   }
-  .mini.lock.on{ background:#ffe3ee; border-color:var(--pink); color:#c2437a; }
+  .mini:active{ transform:scale(.95); }
+  .mini.lock.on{ background:#ffe0ec; border-color:var(--pink); color:#c2437a; }
+  /* ---------- roll buttons ---------- */
   .rollBtn{
-    width:100%; padding:16px; font-size:19px; font-weight:800; letter-spacing:.05em;
-    border-radius:14px; border:none; cursor:pointer; color:#fff; margin-top:16px;
-    box-shadow:0 5px 0 rgba(51,51,77,.22);
+    width:100%; padding:17px; font-size:19px; font-weight:900; letter-spacing:.06em;
+    border-radius:15px; border:none; cursor:pointer; color:#fff; margin-top:14px;
+    box-shadow:0 6px 0 rgba(46,46,74,.22), 0 14px 24px rgba(110,100,190,.22); transition:transform .08s;
   }
-  .rollBtn:active{ transform:translateY(3px); box-shadow:0 2px 0 rgba(51,51,77,.22); }
+  .rollBtn:active{ transform:translateY(4px); box-shadow:0 2px 0 rgba(46,46,74,.22); }
   .rollBtn.look{ background:linear-gradient(90deg,var(--pink),var(--purple)); }
   .rollBtn.outfit{ background:linear-gradient(90deg,var(--blue),var(--purple)); }
-  .rollBtn.all{
-    background:linear-gradient(90deg,var(--pink),var(--blue)); font-size:22px; padding:20px;
+  .rollBtn.all{ background:linear-gradient(90deg,var(--pink-d),var(--purple),var(--blue-d)); font-size:23px; padding:22px; margin-top:0; }
+  /* ---------- summary ---------- */
+  .sumGroup{ font-weight:900; font-size:14px; color:var(--muted); letter-spacing:.14em; margin:16px 0 4px; }
+  .sumGroup:first-of-type{ margin-top:4px; }
+  .sumRow{
+    display:flex; justify-content:space-between; align-items:baseline; gap:14px;
+    padding:11px 4px; border-bottom:1px solid #f0edfa; font-size:16.5px;
   }
+  .sumRow .k{ color:var(--ink); font-weight:700; }
+  .sumRow .v{ font-weight:900; text-align:right; }
+  .sumRow .v.none{ color:#c6c2dc; font-weight:500; }
+  /* ---------- outputs ---------- */
   textarea{
-    width:100%; min-height:96px; border:2px solid var(--line); border-radius:12px;
-    padding:12px; font-size:14px; line-height:1.6; color:var(--ink); background:#fcfbff; resize:vertical;
+    width:100%; min-height:92px; border:2px solid var(--line); border-radius:13px;
+    padding:13px; font-size:14px; line-height:1.65; color:var(--ink); background:#fcfbff; resize:vertical;
   }
-  .outHead{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:18px 0 8px; }
-  .outHead:first-child{ margin-top:0; }
-  .outHead h3{ font-size:16px; }
+  .outHead{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:20px 0 8px; }
+  .outHead:first-of-type{ margin-top:2px; }
+  .outHead h3{ font-size:16.5px; }
   .copyBtn{
-    padding:10px 18px; font-size:15px; font-weight:800; border:none; border-radius:11px;
-    background:var(--ink); color:#fff; cursor:pointer; flex:none;
+    padding:10px 19px; font-size:15px; font-weight:900; border:none; border-radius:11px;
+    background:var(--ink); color:#fff; cursor:pointer; flex:none; box-shadow:0 4px 10px rgba(46,46,74,.25);
   }
-  .copyBtn.done{ background:#39b97e; }
-  .favItem{
-    display:flex; gap:10px; align-items:flex-start; padding:10px 0; border-bottom:1px dashed var(--line);
-    font-size:13px; line-height:1.6;
+  .copyBtn.done{ background:#2fb37c; }
+  .chips{ display:flex; flex-wrap:wrap; gap:7px; margin-top:9px; }
+  .chip{
+    font-size:12.5px; font-weight:700; padding:6px 11px; border-radius:999px;
+    background:#f2efff; border:1.5px solid var(--line); color:var(--ink);
   }
+  .chip b{ color:var(--pink-d); font-weight:900; }
+  .chip.blue b{ color:var(--blue-d); }
+  .chip.none{ color:#b9b5d2; background:#faf9ff; }
+  /* ---------- favorites ---------- */
+  .favItem{ display:flex; gap:10px; align-items:flex-start; padding:11px 0; border-bottom:1px dashed var(--line); font-size:13px; line-height:1.6; }
   .favItem:last-child{ border-bottom:none; }
   .favItem p{ flex:1; word-break:break-all; }
-  .favEmpty{ color:var(--muted); font-size:14px; }
-  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:30px; line-height:1.8; }
+  .favEmpty{ color:var(--muted); font-size:14px; margin-left:46px; }
+  footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:32px; line-height:1.9; }
   @media (max-width:560px){
-    .part .name{ width:70px; font-size:13px; }
-    .part .val{ font-size:15px; }
-    .card{ padding:16px; }
+    .card{ padding:19px 15px; }
+    .sub, .seg, .favEmpty{ margin-left:0; }
+    .part{ flex-wrap:wrap; }
+    .part .val{ flex-basis:calc(100% - 90px); font-size:16px; }
+    .sumRow{ font-size:15.5px; }
   }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header>
+  <header class="hero">
     <div class="diceRow">
       <div class="die pink" id="die1"><i></i><i></i><i></i><i></i></div>
       <div class="die blue" id="die2"><i></i><i></i><i></i><i></i><i></i></div>
     </div>
     <h1>サイコロプロンプトメーカー<span class="en">DICE PROMPT MAKER</span></h1>
     <p class="lead">ボタンを押すだけ。サイコロで「キャラの見た目」と「服装」の<br>PixAI用プロンプトがランダムで作れるよ。</p>
+    <div class="heroChips"><span>見た目サイコロ</span><span>服装サイコロ</span><span>合体コピー</span><span>ロック機能つき</span></div>
   </header>
 
   <section class="card">
-    <h2>まず選ぶ</h2>
-    <p class="sub">キャラの性別指定。あとから変えたら、完成プロンプトにもすぐ反映されるよ。</p>
+    <div class="secHead"><span class="num">1</span><h2>まず選ぶ</h2></div>
+    <p class="sub">キャラの性別指定。あとから変えたら、結果一覧と完成プロンプトにもすぐ反映されるよ。</p>
     <div class="seg" id="baseSeg">
       <button data-base="" class="on">指定なし</button>
       <button data-base="1girl, solo,">女の子</button>
@@ -116,36 +181,47 @@
     </div>
   </section>
 
-  <section class="card">
-    <h2>見た目サイコロ</h2>
-    <p class="sub">髪・目・表情・特徴・雰囲気。気に入った部分はロックすると、振り直しても残るよ。</p>
+  <section class="card look">
+    <div class="secHead"><span class="num">2</span><h2>見た目サイコロ</h2></div>
+    <p class="sub">髪・前髪・目・表情・特徴・雰囲気。気に入った部分はロックすると、振り直しても残るよ。</p>
     <div id="lookParts"></div>
     <button class="rollBtn look" id="rollLook">見た目だけ振る</button>
   </section>
 
-  <section class="card">
-    <h2>服装サイコロ</h2>
+  <section class="card outfit">
+    <div class="secHead"><span class="num">3</span><h2>服装サイコロ</h2></div>
     <p class="sub">テーマ・形・配色・靴・小物・飾り。見た目はそのまま、服だけ変えたい時に。</p>
     <div id="outfitParts"></div>
     <button class="rollBtn outfit" id="rollOutfit">服装だけ振る</button>
   </section>
 
   <section class="card">
-    <button class="rollBtn all" id="rollAll" style="margin-top:0">全部まとめて振る</button>
+    <button class="rollBtn all" id="rollAll">全部まとめて振る</button>
   </section>
 
-  <section class="card">
+  <section class="card result">
+    <div class="secHead"><span class="num">4</span><h2>サイコロ結果一覧</h2></div>
+    <p class="sub">出た目が番号つきで全部わかるよ。右の数字がサイコロの出目番号。</p>
+    <div id="summary"></div>
+  </section>
+
+  <section class="card result">
+    <div class="secHead"><span class="num">5</span><h2>PixAI用プロンプト</h2></div>
+    <p class="sub">プロンプトの下のタグを見ると、どの要素がどこに入っているか確認できるよ。</p>
     <div class="outHead"><h3>見た目プロンプト</h3><button class="copyBtn" data-copy="outLook">コピー</button></div>
     <textarea id="outLook" readonly placeholder="サイコロを振るとここに出るよ"></textarea>
+    <div class="chips" id="chipsLook"></div>
     <div class="outHead"><h3>服装プロンプト</h3><button class="copyBtn" data-copy="outOutfit">コピー</button></div>
     <textarea id="outOutfit" readonly placeholder="サイコロを振るとここに出るよ"></textarea>
+    <div class="chips" id="chipsOutfit"></div>
     <div class="outHead"><h3>完成プロンプト（見た目＋服装）</h3><button class="copyBtn" data-copy="outAll">コピー</button></div>
-    <textarea id="outAll" readonly style="min-height:130px" placeholder="両方そろうと、PixAIにそのまま貼れる完成版がここに出るよ"></textarea>
-    <button class="rollBtn look" id="saveFav" style="margin-top:18px">この完成プロンプトをお気に入りに保存</button>
+    <textarea id="outAll" readonly style="min-height:126px" placeholder="両方そろうと、PixAIにそのまま貼れる完成版がここに出るよ"></textarea>
+    <div class="chips" id="chipsAll"></div>
+    <button class="rollBtn look" id="saveFav" style="margin-top:20px">この完成プロンプトをお気に入りに保存</button>
   </section>
 
   <section class="card">
-    <h2>お気に入り</h2>
+    <div class="secHead"><span class="num">6</span><h2>お気に入り</h2></div>
     <p class="sub">この端末に保存されるよ。気に入った組み合わせをためておける。</p>
     <div id="favList"><p class="favEmpty">まだないよ。サイコロを振って保存してみてね。</p></div>
   </section>
@@ -169,6 +245,11 @@ const LOOK = [
    ["ボブカット","bob cut"],["姫カット","hime cut"],["お団子ヘア","hair bun"],
    ["縦ロール","drill hair"],["ショートヘア","short hair"],["ゆる巻きロング","long wavy hair"],
    ["サイドポニー","side ponytail"],["三つ編み","braided hair"],["ハーフツイン","half twin tails"]
+ ]},
+ { id:"bangs", name:"前髪", options:[
+   ["ぱっつん前髪","blunt bangs"],["センター分け","center-parted bangs"],["シースルー前髪","see-through bangs"],
+   ["サイド分け","side-parted bangs"],["アシメ前髪","asymmetrical bangs"],["斜め前髪","diagonal bangs"],
+   ["薄め前髪","thin bangs"],["かき上げ前髪","swept-back bangs, exposed forehead"]
  ]},
  { id:"eyeColor", name:"目の色", options:[
    ["赤い目","red eyes"],["青い目","blue eyes"],["紫の目","purple eyes"],["金色の目","golden eyes"],
@@ -234,15 +315,16 @@ const OUTFIT = [
  ]}
 ];
 
+const GENDERS = { "": {label:"指定なし", disp:"― ： 指定なし"}, "1girl, solo,": {label:"女性", disp:"1 ： 女性"}, "1boy, solo,": {label:"男性", disp:"2 ： 男性"} };
 const state = { base:"", look:{}, outfit:{}, locks:{} };
-function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function rollIdx(arr){ return Math.floor(Math.random()*arr.length); }
 
 function buildParts(list, mountId, group){
   const mount = document.getElementById(mountId);
   list.forEach(cat=>{
     const row = document.createElement("div"); row.className = "part";
     row.innerHTML = '<span class="name"></span><span class="val empty">まだ振ってない</span>' +
-      '<button class="mini lock">ロック</button><button class="mini reroll">振り直す</button>';
+      '<span class="no">No.―</span><button class="mini lock">ロック</button><button class="mini reroll">振り直す</button>';
     row.querySelector(".name").textContent = cat.name;
     const key = group + ":" + cat.id;
     row.querySelector(".lock").addEventListener("click", e=>{
@@ -250,16 +332,22 @@ function buildParts(list, mountId, group){
       e.target.classList.toggle("on", !!state.locks[key]);
       e.target.textContent = state.locks[key] ? "ロック中" : "ロック";
     });
-    row.querySelector(".reroll").addEventListener("click", ()=>{ rollOne(group, cat); });
+    row.querySelector(".reroll").addEventListener("click", ()=> rollOne(group, cat));
     mount.appendChild(row);
     cat._valEl = row.querySelector(".val");
+    cat._noEl = row.querySelector(".no");
   });
 }
-function rollOne(group, cat){
-  const chosen = pick(cat.options);
+function setCat(group, cat, chosen){
   state[group][cat.id] = chosen;
-  cat._valEl.textContent = chosen[0];
+  cat._valEl.textContent = chosen.j;
   cat._valEl.classList.remove("empty");
+  cat._noEl.textContent = "No." + chosen.n;
+  cat._noEl.classList.add("hit");
+}
+function rollOne(group, cat){
+  const i = rollIdx(cat.options);
+  setCat(group, cat, { j: cat.options[i][0], e: cat.options[i][1], n: i + 1 });
   updateOutputs();
 }
 function rollGroup(group, list){
@@ -267,8 +355,26 @@ function rollGroup(group, list){
   updateOutputs();
 }
 function promptOf(group, list){
-  const parts = list.map(c=> state[group][c.id]).filter(Boolean).map(o=>o[1]);
-  return parts.length ? parts.join(", ") : "";
+  return list.map(c=> state[group][c.id]).filter(Boolean).map(o=>o.e).join(", ");
+}
+function chipsOf(group, list, blue){
+  return list.map(c=>{
+    const v = state[group][c.id];
+    if(!v) return '<span class="chip none">' + c.name + ' ： まだ</span>';
+    return '<span class="chip' + (blue ? " blue" : "") + '"><b>' + c.name + '</b> ： ' + v.e + '</span>';
+  }).join("");
+}
+function sumRow(k, v, none){
+  return '<div class="sumRow"><span class="k">' + k + '</span><span class="v' + (none ? " none" : "") + '">' + v + '</span></div>';
+}
+function renderSummary(){
+  const g = GENDERS[state.base] || GENDERS[""];
+  let h = sumRow("性別", g.disp, false);
+  h += '<div class="sumGroup">見た目</div>';
+  LOOK.forEach(c=>{ const v = state.look[c.id]; h += sumRow(c.name, v ? (v.n + " ： " + v.j) : "まだ振ってない", !v); });
+  h += '<div class="sumGroup">服装</div>';
+  OUTFIT.forEach(c=>{ const v = state.outfit[c.id]; h += sumRow(c.name, v ? (v.n + " ： " + v.j) : "まだ振ってない", !v); });
+  document.getElementById("summary").innerHTML = h;
 }
 function updateOutputs(){
   const look = promptOf("look", LOOK);
@@ -277,7 +383,15 @@ function updateOutputs(){
   document.getElementById("outOutfit").value = outfit;
   const both = [look, outfit].filter(Boolean).join(", ");
   document.getElementById("outAll").value = both ? (QUALITY + state.base + (state.base ? " " : "") + both) : "";
-  try{ localStorage.setItem("dicePromptMakerV1", JSON.stringify({base:state.base, look:state.look, outfit:state.outfit})); }catch(e){}
+  document.getElementById("chipsLook").innerHTML = chipsOf("look", LOOK, false);
+  document.getElementById("chipsOutfit").innerHTML = chipsOf("outfit", OUTFIT, true);
+  let all = '<span class="chip"><b>品質</b> ： masterpiece, best quality ...</span>';
+  const g = GENDERS[state.base];
+  if(state.base && g) all += '<span class="chip"><b>性別</b> ： ' + state.base.replace(/,$/,"") + '</span>';
+  all += chipsOf("look", LOOK, false) + chipsOf("outfit", OUTFIT, true);
+  document.getElementById("chipsAll").innerHTML = all;
+  renderSummary();
+  try{ localStorage.setItem("dicePromptMakerV2", JSON.stringify({base:state.base, look:state.look, outfit:state.outfit})); }catch(e){}
 }
 function animateDice(done){
   const d1 = document.getElementById("die1"), d2 = document.getElementById("die2");
@@ -325,17 +439,29 @@ document.getElementById("saveFav").addEventListener("click", e=>{
 });
 buildParts(LOOK, "lookParts", "look");
 buildParts(OUTFIT, "outfitParts", "outfit");
+function norm(v){
+  if(!v) return null;
+  if(Array.isArray(v)) return { j:v[0], e:v[1], n:0 };
+  return v;
+}
 (function restore(){
   try{
-    const saved = JSON.parse(localStorage.getItem("dicePromptMakerV1") || "null"); if(!saved) return;
-    state.base = saved.base || "";
-    document.querySelectorAll("#baseSeg button").forEach(x=> x.classList.toggle("on", x.dataset.base === state.base));
-    [["look", LOOK, saved.look], ["outfit", OUTFIT, saved.outfit]].forEach(([g, list, data])=>{
-      if(!data) return;
-      list.forEach(cat=>{ if(data[cat.id]){ state[g][cat.id] = data[cat.id]; cat._valEl.textContent = data[cat.id][0]; cat._valEl.classList.remove("empty"); } });
-    });
-    updateOutputs();
+    let saved = JSON.parse(localStorage.getItem("dicePromptMakerV2") || "null");
+    if(!saved) saved = JSON.parse(localStorage.getItem("dicePromptMakerV1") || "null");
+    if(saved){
+      state.base = saved.base || "";
+      document.querySelectorAll("#baseSeg button").forEach(x=> x.classList.toggle("on", x.dataset.base === state.base));
+      [["look", LOOK, saved.look], ["outfit", OUTFIT, saved.outfit]].forEach(([gname, list, data])=>{
+        if(!data) return;
+        list.forEach(cat=>{
+          const v = norm(data[cat.id]); if(!v) return;
+          if(!v.n){ const i = cat.options.findIndex(o=>o[0]===v.j); v.n = i >= 0 ? i + 1 : 0; }
+          setCat(gname, cat, v);
+        });
+      });
+    }
   }catch(e){}
+  updateOutputs();
 })();
 renderFavs();
 </script>
