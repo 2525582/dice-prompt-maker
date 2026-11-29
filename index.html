@@ -142,6 +142,10 @@
   body.selecting .pick{ display:block; }
   body.selecting .part .val, body.selecting .part .no, body.selecting .part .mini{ display:none; }
   body.selecting #rollOutfit, body.selecting #rollAllCard{ display:none; }
+  body:not(.selecting) .part.selectOnly{ display:none; }
+  .part.selectOnly .mini{ display:none; }
+  .cdot{ display:none; flex:none; width:24px; height:24px; border-radius:50%; border:2px solid var(--line); background:#fff; }
+  body.selecting .cdot.on{ display:block; }
   .filePick{
     display:block; width:100%; padding:20px; text-align:center; cursor:pointer;
     border:2.5px dashed var(--purple); border-radius:15px; background:#faf8ff;
@@ -192,7 +196,7 @@
     </div>
     <h1>サイコロプロンプトメーカー<span class="en">DICE PROMPT MAKER - OUTFIT ONLY</span></h1>
     <p class="lead">衣装専門版。ボタンを押すだけ。サイコロで「衣装だけ」の<br>PixAI用プロンプトがランダムで作れるよ。</p>
-    <div class="heroChips"><span>衣装サイコロ 全12項目</span><span>ロック機能つき</span><span>合体コピー</span><span>匿名投稿ギャラリー</span></div>
+    <div class="heroChips"><span>衣装サイコロ 全12項目</span><span>選択モードつき</span><span>ロック機能つき</span><span>匿名投稿ギャラリー</span></div>
   </header>
 
   <section class="card">
@@ -207,7 +211,7 @@
 
   <section class="card">
     <div class="secHead"><span class="num">2</span><h2>衣装サイコロ</h2></div>
-    <p class="sub">テーマから素材・柄・脚まわりまで、衣装だけを細かく決める12項目。気に入った部分はロックすると、振り直しても残るよ。</p>
+    <p class="sub">テーマから素材・柄・脚まわりまで、衣装だけを細かく決める12項目。気に入った部分はロックすると、振り直しても残るよ。選択モードでは、テーマやトップスなどが系統ごとに分かれて選べて、メインカラーも追加で選べるよ。</p>
     <div class="seg" id="modeSeg" style="margin-left:0; margin-bottom:16px">
       <button data-mode="dice" class="on">サイコロモード</button>
       <button data-mode="select">選択モード</button>
@@ -269,23 +273,26 @@
 const QUALITY = "masterpiece, best quality, highly detailed outfit, detailed clothing design, intricate clothing details, ";
 const OUTFIT = [
  { id:"theme", name:"テーマ", options:[
-   ["ロリータ","lolita fashion"],["メイド","maid"],["学園制服","school uniform"],["軍服風","military-style outfit"],
-   ["巫女","shrine maiden outfit"],["アイドル衣装","idol stage costume"],["ゴシック","gothic fashion"],
-   ["セーラー服","sailor uniform"],["魔法少女","magical girl outfit"],["ナース","nurse outfit"],
-   ["ロイヤル","royal outfit"],["ストリート系","street fashion"],["ファンタジー冒険者","fantasy adventurer outfit"],
-   ["チャイナ風","chinese-style outfit"]
+   ["ロリータ","lolita fashion","かわいい系"],["メイド","maid","かわいい系"],["魔法少女","magical girl outfit","かわいい系"],["アイドル衣装","idol stage costume","かわいい系"],
+   ["学園制服","school uniform","制服系"],["セーラー服","sailor uniform","制服系"],["軍服風","military-style outfit","制服系"],["ナース","nurse outfit","制服系"],
+   ["巫女","shrine maiden outfit","和・中華系"],["チャイナ風","chinese-style outfit","和・中華系"],
+   ["ゴシック","gothic fashion","ダーク系"],
+   ["ファンタジー冒険者","fantasy adventurer outfit","ファンタジー系"],["ロイヤル","royal outfit","ファンタジー系"],
+   ["ストリート系","street fashion","カジュアル系"]
  ]},
  { id:"tops", name:"トップス", options:[
-   ["フリルブラウス","frilled blouse"],["セーラー襟トップス","sailor collar top"],["軍服風ジャケット","military-style jacket"],
-   ["ブレザー","blazer"],["パーカー","hoodie"],["着物風トップス","kimono-style top"],["ニットセーター","knit sweater"],
-   ["フリルシャツ","frilled shirt"],["コルセットトップス","corset top"],["チャイナ風トップス","chinese-style top"],
-   ["ローブ風の羽織","robe-like overgarment"],["ベスト＋シャツ","vest over a shirt"]
+   ["フリルブラウス","frilled blouse","きれいめ系"],["フリルシャツ","frilled shirt","きれいめ系"],["ブレザー","blazer","きれいめ系"],
+   ["セーラー襟トップス","sailor collar top","制服系"],["軍服風ジャケット","military-style jacket","制服系"],
+   ["パーカー","hoodie","カジュアル系"],["ニットセーター","knit sweater","カジュアル系"],["ベスト＋シャツ","vest over a shirt","カジュアル系"],
+   ["着物風トップス","kimono-style top","和・中華系"],["チャイナ風トップス","chinese-style top","和・中華系"],
+   ["コルセットトップス","corset top","特別系"],["ローブ風の羽織","robe-like overgarment","特別系"]
  ]},
  { id:"bottoms", name:"ボトムス", options:[
-   ["プリーツスカート","pleated skirt"],["フレアスカート","flared skirt"],["ロングスカート","long skirt"],
-   ["ミニスカート","mini skirt"],["ショートパンツ","shorts"],["ロングパンツ","long pants"],
-   ["袴風ボトムス","hakama-style bottoms"],["レース重ねスカート","layered lace skirt"],["マーメイドスカート","mermaid skirt"],
-   ["ボリュームスカート","voluminous pannier skirt"],["スリットスカート","slit skirt"],["キュロット","culottes"]
+   ["プリーツスカート","pleated skirt","スカート系"],["フレアスカート","flared skirt","スカート系"],["ロングスカート","long skirt","スカート系"],
+   ["ミニスカート","mini skirt","スカート系"],["レース重ねスカート","layered lace skirt","スカート系"],["マーメイドスカート","mermaid skirt","スカート系"],
+   ["ボリュームスカート","voluminous pannier skirt","スカート系"],["スリットスカート","slit skirt","スカート系"],
+   ["ショートパンツ","shorts","パンツ系"],["ロングパンツ","long pants","パンツ系"],["キュロット","culottes","パンツ系"],
+   ["袴風ボトムス","hakama-style bottoms","和系"]
  ]},
  { id:"shape", name:"形・シルエット", options:[
    ["ワンピース型","one-piece dress silhouette"],["セパレート型","separate top and bottom silhouette"],["ジャケット＋スカートのセット","jacket and skirt set silhouette"],
@@ -300,10 +307,17 @@ const OUTFIT = [
    ["ロングスリーブ＋フリルカフス","long sleeves with frilled cuffs"]
  ]},
  { id:"color", name:"配色", options:[
-   ["白×水色","white and light blue color scheme"],["黒×赤","black and red color scheme"],["パステルピンク×白","pastel pink and white color scheme"],
-   ["黒×紫","black and purple color scheme"],["白×金","white and gold color scheme"],["紺×白","navy and white color scheme"],
-   ["ミント×白","mint green and white color scheme"],["モノクロ","black and white monochrome color scheme"],["赤×黒","red and black color scheme"],
-   ["ラベンダー×銀","lavender and silver color scheme"],["クリーム×茶","cream and brown color scheme"],["エメラルド×金","emerald green and gold color scheme"]
+   ["白×水色","white and light blue color scheme","明るい系"],["白×金","white and gold color scheme","明るい系"],["ミント×白","mint green and white color scheme","明るい系"],["クリーム×茶","cream and brown color scheme","明るい系"],
+   ["パステルピンク×白","pastel pink and white color scheme","パステル系"],["ラベンダー×銀","lavender and silver color scheme","パステル系"],
+   ["黒×赤","black and red color scheme","暗い系"],["黒×紫","black and purple color scheme","暗い系"],["赤×黒","red and black color scheme","暗い系"],["モノクロ","black and white monochrome color scheme","暗い系"],
+   ["紺×白","navy and white color scheme","はっきり系"],["エメラルド×金","emerald green and gold color scheme","はっきり系"]
+ ]},
+ { id:"mainColor", name:"メインカラー", selectOnly:true, options:[
+   ["白","white as the main color","#ffffff"],["黒","black as the main color","#2e2e4a"],["赤","red as the main color","#e23b3b"],
+   ["ピンク","pink as the main color","#ff8fb5"],["水色","light blue as the main color","#7ec8f7"],["青","blue as the main color","#3b6fe2"],
+   ["紫","purple as the main color","#9a6fe8"],["緑","green as the main color","#3fae6a"],["黄色","yellow as the main color","#f5c93f"],
+   ["オレンジ","orange as the main color","#f58a3f"],["茶色","brown as the main color","#9a6a44"],["金","gold as the main color","#d4af37"],
+   ["銀","silver as the main color","#c0c6d4"]
  ]},
  { id:"material", name:"素材", options:[
    ["レース素材","lace fabric"],["サテン","satin fabric"],["ベルベット","velvet fabric"],["シフォン","chiffon fabric"],
@@ -345,13 +359,22 @@ function rollIdx(arr){ return Math.floor(Math.random()*arr.length); }
 function buildParts(){
   const mount = document.getElementById("outfitParts");
   OUTFIT.forEach(cat=>{
-    const row = document.createElement("div"); row.className = "part";
+    const row = document.createElement("div"); row.className = "part" + (cat.selectOnly ? " selectOnly" : "");
     row.innerHTML = '<span class="name"></span><span class="val empty">まだ決まってない</span>' +
-      '<span class="no">No.―</span><button class="mini lock">ロック</button><button class="mini reroll">振り直す</button>';
+      '<span class="cdot"></span><span class="no">No.―</span><button class="mini lock">ロック</button><button class="mini reroll">振り直す</button>';
     row.querySelector(".name").textContent = cat.name;
     const sel = document.createElement("select"); sel.className = "pick";
     const ph = document.createElement("option"); ph.value = "-1"; ph.textContent = "未選択"; sel.appendChild(ph);
-    cat.options.forEach((o, i)=>{ const op = document.createElement("option"); op.value = String(i); op.textContent = (i + 1) + " ： " + o[0]; sel.appendChild(op); });
+    let curGroup = null, curParent = sel;
+    cat.options.forEach((o, i)=>{
+      if(cat.id !== "mainColor" && o[2]){
+        if(o[2] !== curGroup){
+          curGroup = o[2];
+          curParent = document.createElement("optgroup"); curParent.label = curGroup; sel.appendChild(curParent);
+        }
+      } else if(cat.id !== "mainColor"){ curParent = sel; }
+      const op = document.createElement("option"); op.value = String(i); op.textContent = (i + 1) + " ： " + o[0]; curParent.appendChild(op);
+    });
     sel.addEventListener("change", ()=>{
       const i = parseInt(sel.value, 10);
       if(i < 0){ clearCat(cat); } else { setCat(cat, { j: cat.options[i][0], e: cat.options[i][1], n: i + 1 }); }
@@ -369,6 +392,7 @@ function buildParts(){
     cat._valEl = row.querySelector(".val");
     cat._noEl = row.querySelector(".no");
     cat._selEl = sel;
+    cat._dotEl = row.querySelector(".cdot");
   });
 }
 function setCat(cat, chosen){
@@ -378,6 +402,10 @@ function setCat(cat, chosen){
   cat._noEl.textContent = "No." + chosen.n;
   cat._noEl.classList.add("hit");
   cat._selEl.value = String(chosen.n - 1);
+  if(cat.id === "mainColor"){
+    cat._dotEl.style.background = cat.options[chosen.n - 1][2];
+    cat._dotEl.classList.add("on");
+  }
 }
 function clearCat(cat){
   delete state.outfit[cat.id];
@@ -386,6 +414,7 @@ function clearCat(cat){
   cat._noEl.textContent = "No.―";
   cat._noEl.classList.remove("hit");
   cat._selEl.value = "-1";
+  if(cat.id === "mainColor") cat._dotEl.classList.remove("on");
 }
 function rollOne(cat){
   const i = rollIdx(cat.options);
@@ -393,14 +422,14 @@ function rollOne(cat){
   updateOutputs();
 }
 function rollAll(){
-  OUTFIT.forEach(cat=>{ if(!state.locks["outfit:" + cat.id]) rollOne(cat); });
+  OUTFIT.forEach(cat=>{ if(cat.selectOnly) return; if(!state.locks["outfit:" + cat.id]) rollOne(cat); });
   updateOutputs();
 }
 function promptOf(){
   return OUTFIT.map(c=> state.outfit[c.id]).filter(Boolean).map(o=>o.e).join(", ");
 }
 function chipsOf(){
-  return OUTFIT.map(c=>{
+  return OUTFIT.filter(c=> !(c.selectOnly && !state.outfit[c.id])).map(c=>{
     const v = state.outfit[c.id];
     if(!v) return '<span class="chip none">' + c.name + ' ： まだ</span>';
     return '<span class="chip"><b>' + c.name + '</b> ： ' + v.e + '</span>';
@@ -413,7 +442,7 @@ function renderSummary(){
   const t = TARGETS[state.base] || TARGETS[""];
   let h = sumRow("向き", t.disp, false);
   h += '<div class="sumGroup">衣装</div>';
-  OUTFIT.forEach(c=>{ const v = state.outfit[c.id]; h += sumRow(c.name, v ? (v.n + " ： " + v.j) : "まだ決まってない", !v); });
+  OUTFIT.forEach(c=>{ const v = state.outfit[c.id]; if(c.selectOnly && !v) return; h += sumRow(c.name, v ? (v.n + " ： " + v.j) : "まだ決まってない", !v); });
   document.getElementById("summary").innerHTML = h;
 }
 function updateOutputs(){
