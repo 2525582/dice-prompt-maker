@@ -401,9 +401,10 @@ function setCat(cat, chosen){
   cat._valEl.classList.remove("empty");
   cat._noEl.textContent = "No." + chosen.n;
   cat._noEl.classList.add("hit");
-  cat._selEl.value = String(chosen.n - 1);
-  if(cat.id === "mainColor"){
-    cat._dotEl.style.background = cat.options[chosen.n - 1][2];
+  const idx = cat.options.findIndex(o => o[1] === chosen.e);
+  cat._selEl.value = String(idx >= 0 ? idx : chosen.n - 1);
+  if(cat.id === "mainColor" && idx >= 0){
+    cat._dotEl.style.background = cat.options[idx][2];
     cat._dotEl.classList.add("on");
   }
 }
