@@ -396,12 +396,13 @@ function buildParts(){
   });
 }
 function setCat(cat, chosen){
+  const idx = cat.options.findIndex(o => o[1] === chosen.e);
+  if(idx >= 0) chosen.n = idx + 1;
   state.outfit[cat.id] = chosen;
   cat._valEl.textContent = chosen.j;
   cat._valEl.classList.remove("empty");
   cat._noEl.textContent = "No." + chosen.n;
   cat._noEl.classList.add("hit");
-  const idx = cat.options.findIndex(o => o[1] === chosen.e);
   cat._selEl.value = String(idx >= 0 ? idx : chosen.n - 1);
   if(cat.id === "mainColor" && idx >= 0){
     cat._dotEl.style.background = cat.options[idx][2];
