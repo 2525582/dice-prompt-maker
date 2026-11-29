@@ -149,6 +149,40 @@
   .favItem:last-child{ border-bottom:none; }
   .favItem p{ flex:1; word-break:break-all; }
   .favEmpty{ color:var(--muted); font-size:14px; margin-left:46px; }
+  /* ---------- post & gallery ---------- */
+  .filePick{
+    display:block; width:100%; padding:20px; text-align:center; cursor:pointer;
+    border:2.5px dashed var(--purple); border-radius:15px; background:#faf8ff;
+    font-weight:900; font-size:16px; color:var(--ink);
+  }
+  .filePick input{ display:none; }
+  #postPreview{ display:none; width:100%; max-height:420px; object-fit:contain; border-radius:14px; margin-top:14px; border:2px solid var(--line); background:#f6f4ff; }
+  .visRow{
+    display:flex; align-items:center; gap:10px; padding:10px 12px; margin-bottom:8px;
+    background:#fcfbff; border:2px solid var(--line); border-radius:13px;
+  }
+  .visRow .vn{ flex:none; font-weight:900; font-size:13px; color:#fff; background:var(--purple); padding:6px 10px; border-radius:9px; min-width:76px; text-align:center; }
+  .visRow .vv{ flex:1; font-weight:800; font-size:15.5px; }
+  .visRow .vv.none{ color:#c6c2dc; font-weight:500; }
+  .visBtn{
+    flex:none; padding:9px 14px; font-size:13.5px; font-weight:900; border-radius:10px; cursor:pointer;
+    border:2px solid var(--line); background:#fff; color:var(--muted);
+  }
+  .visBtn.pub{ background:#e4f8ee; border-color:#5cc98d; color:#1d8a52; }
+  .postMsg{ margin-top:12px; font-weight:800; font-size:15px; min-height:22px; }
+  .postMsg.ok{ color:#1d8a52; } .postMsg.err{ color:#d6455b; }
+  .gallery{ display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:16px; }
+  .gCard{ border:2px solid var(--line); border-radius:16px; overflow:hidden; background:#fff; box-shadow:0 8px 18px rgba(110,100,190,.10); }
+  .gCard img{ width:100%; aspect-ratio:1/1; object-fit:cover; display:block; background:#f0edfa; }
+  .gBody{ padding:13px 14px 15px; }
+  .gDate{ font-size:12.5px; color:var(--muted); font-weight:700; margin-bottom:9px; }
+  .gCopy{
+    width:100%; margin-top:11px; padding:11px; font-size:14px; font-weight:900; border:none; border-radius:11px;
+    background:var(--ink); color:#fff; cursor:pointer;
+  }
+  .gCopy.done{ background:#2fb37c; }
+  .gEmpty{ color:var(--muted); font-size:14.5px; margin-left:46px; line-height:1.8; }
+  @media (max-width:560px){ .gEmpty{ margin-left:0; } }
   footer{ text-align:center; color:var(--muted); font-size:13px; margin-top:32px; line-height:1.9; }
   @media (max-width:560px){
     .card{ padding:19px 15px; }
@@ -224,6 +258,22 @@
     <div class="secHead"><span class="num">6</span><h2>お気に入り</h2></div>
     <p class="sub">この端末に保存されるよ。気に入った組み合わせをためておける。</p>
     <div id="favList"><p class="favEmpty">まだないよ。サイコロを振って保存してみてね。</p></div>
+  </section>
+
+  <section class="card look">
+    <div class="secHead"><span class="num">7</span><h2>作品を投稿する</h2></div>
+    <p class="sub">完全匿名。名前もIDもいらないし、どこにも表示されないよ。サイコロで作ったイラストを投稿しよう。項目ごとに公開／非公開が選べるよ（非公開にした項目は、ギャラリーでは「非公開」とだけ出る）。</p>
+    <label class="filePick">イラストを選ぶ<input type="file" id="postFile" accept="image/*"></label>
+    <img id="postPreview" alt="">
+    <div id="postItems" style="margin-top:16px"></div>
+    <button class="rollBtn all" id="postBtn" style="font-size:20px; padding:18px">匿名で投稿する</button>
+    <p class="postMsg" id="postMsg"></p>
+  </section>
+
+  <section class="card outfit">
+    <div class="secHead"><span class="num">8</span><h2>みんなの作品</h2></div>
+    <p class="sub">みんながサイコロで作った作品。ぜんぶ匿名だよ。公開されている項目だけ、プロンプトとしてコピーできる。</p>
+    <div id="gallery"><p class="gEmpty">読み込み中…</p></div>
   </section>
 
   <footer>
@@ -464,6 +514,146 @@ function norm(v){
   updateOutputs();
 })();
 renderFavs();
+</script>
+<script>
+/* ===== 匿名投稿＆ギャラリー（Supabase） ===== */
+const SB_URL = "https://ygmywxttbckoqzstbklk.supabase.co";
+const SB_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlnbXl3eHR0YmNrb3F6c3Ria2xrIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU1ODkyMzUsImV4cCI6MjExMTE2NTIzNX0.RTxSY8daHZHK9CSL17aN5DaXS7PdjQCcT-46ZItCPyk";
+const SB_HEADERS = { apikey: SB_KEY, Authorization: "Bearer " + SB_KEY };
+const postVis = {};
+let postBlob = null;
+
+function currentItems(){
+  const items = [];
+  const g = GENDERS[state.base];
+  if(state.base && g) items.push({ key:"gender", name:"性別", value:g.label, en:state.base.replace(/,$/,"") });
+  LOOK.forEach(c=>{ const v = state.look[c.id]; if(v) items.push({ key:"look:"+c.id, name:c.name, value:v.j, en:v.e }); });
+  OUTFIT.forEach(c=>{ const v = state.outfit[c.id]; if(v) items.push({ key:"outfit:"+c.id, name:c.name, value:v.j, en:v.e }); });
+  return items;
+}
+function buildPostItems(){
+  const mount = document.getElementById("postItems");
+  const items = currentItems();
+  if(!items.length){
+    mount.innerHTML = '<p class="favEmpty" style="margin-left:0">まだサイコロを振ってないから、項目は空っぽだよ。先に振ると、その結果がここに出て、公開／非公開が選べるようになる。</p>';
+    return;
+  }
+  mount.innerHTML = "";
+  items.forEach(it=>{
+    if(postVis[it.key] === undefined) postVis[it.key] = true;
+    const row = document.createElement("div"); row.className = "visRow";
+    const vn = document.createElement("span"); vn.className = "vn"; vn.textContent = it.name;
+    const vv = document.createElement("span"); vv.className = "vv"; vv.textContent = it.value;
+    const btn = document.createElement("button"); btn.className = "visBtn" + (postVis[it.key] ? " pub" : "");
+    btn.textContent = postVis[it.key] ? "公開" : "非公開";
+    btn.addEventListener("click", ()=>{
+      postVis[it.key] = !postVis[it.key];
+      btn.classList.toggle("pub", postVis[it.key]);
+      btn.textContent = postVis[it.key] ? "公開" : "非公開";
+    });
+    row.appendChild(vn); row.appendChild(vv); row.appendChild(btn);
+    mount.appendChild(row);
+  });
+}
+new MutationObserver(()=> buildPostItems()).observe(document.getElementById("summary"), { childList:true });
+buildPostItems();
+
+document.getElementById("postFile").addEventListener("change", e=>{
+  const file = e.target.files[0]; if(!file) return;
+  const img = new Image();
+  img.onload = ()=>{
+    const max = 1024;
+    const scale = Math.min(1, max / Math.max(img.width, img.height));
+    const cv = document.createElement("canvas");
+    cv.width = Math.round(img.width * scale); cv.height = Math.round(img.height * scale);
+    cv.getContext("2d").drawImage(img, 0, 0, cv.width, cv.height);
+    cv.toBlob(b=>{
+      postBlob = b;
+      const prev = document.getElementById("postPreview");
+      prev.src = URL.createObjectURL(b); prev.style.display = "block";
+    }, "image/jpeg", 0.85);
+  };
+  img.src = URL.createObjectURL(file);
+});
+
+function setPostMsg(text, ok){
+  const m = document.getElementById("postMsg");
+  m.textContent = text; m.className = "postMsg " + (ok ? "ok" : "err");
+}
+document.getElementById("postBtn").addEventListener("click", async ()=>{
+  if(!postBlob){ setPostMsg("先にイラストを選んでね。", false); return; }
+  const btn = document.getElementById("postBtn");
+  btn.disabled = true; btn.textContent = "投稿中…";
+  try{
+    const name = "dice-" + Date.now() + "-" + Math.floor(Math.random()*100000) + ".jpg";
+    const up = await fetch(SB_URL + "/storage/v1/object/dice-images/" + name, {
+      method:"POST", headers:{ ...SB_HEADERS, "Content-Type":"image/jpeg" }, body: postBlob
+    });
+    if(!up.ok) throw new Error("upload");
+    const imageUrl = SB_URL + "/storage/v1/object/public/dice-images/" + name;
+    const items = currentItems().map(it=>({ name: it.name, value: it.value, en: it.en, pub: postVis[it.key] !== false }));
+    const ins = await fetch(SB_URL + "/rest/v1/dice_posts", {
+      method:"POST",
+      headers:{ ...SB_HEADERS, "Content-Type":"application/json", Prefer:"return=minimal" },
+      body: JSON.stringify({ image_url: imageUrl, items: items })
+    });
+    if(!ins.ok) throw new Error("insert");
+    setPostMsg("投稿できたよ。みんなの作品に出てるはず。", true);
+    postBlob = null;
+    document.getElementById("postPreview").style.display = "none";
+    document.getElementById("postFile").value = "";
+    loadGallery();
+  }catch(err){
+    setPostMsg("投稿に失敗しちゃった。通信の調子か、まだ準備中の可能性があるよ。", false);
+  }
+  btn.disabled = false; btn.textContent = "匿名で投稿する";
+});
+
+async function loadGallery(){
+  const mount = document.getElementById("gallery");
+  try{
+    const res = await fetch(SB_URL + "/rest/v1/dice_posts?select=id,image_url,items,created_at&order=created_at.desc&limit=60", { headers: SB_HEADERS });
+    if(!res.ok) throw new Error("fetch");
+    const posts = await res.json();
+    if(!posts.length){
+      mount.innerHTML = '<p class="gEmpty">まだ作品がないよ。最初の1枚を投稿してみてね。</p>';
+      return;
+    }
+    mount.innerHTML = "";
+    const grid = document.createElement("div"); grid.className = "gallery";
+    posts.forEach(p=>{
+      const card = document.createElement("div"); card.className = "gCard";
+      const img = document.createElement("img"); img.src = p.image_url; img.loading = "lazy"; img.alt = "投稿された作品";
+      const body = document.createElement("div"); body.className = "gBody";
+      const date = document.createElement("p"); date.className = "gDate";
+      date.textContent = new Date(p.created_at).toLocaleDateString("ja-JP") + " の作品（匿名）";
+      const chips = document.createElement("div"); chips.className = "chips"; chips.style.marginTop = "0";
+      (p.items || []).forEach(it=>{
+        const s = document.createElement("span");
+        if(it.pub){ s.className = "chip"; s.innerHTML = ""; const b = document.createElement("b"); b.textContent = it.name; s.appendChild(b); s.appendChild(document.createTextNode(" ： " + it.value)); }
+        else { s.className = "chip none"; s.textContent = it.name + " ： 非公開"; }
+        chips.appendChild(s);
+      });
+      body.appendChild(date); body.appendChild(chips);
+      const pubEn = (p.items || []).filter(it=>it.pub && it.en).map(it=>it.en);
+      if(pubEn.length){
+        const cp = document.createElement("button"); cp.className = "gCopy"; cp.textContent = "公開分だけプロンプトをコピー";
+        cp.addEventListener("click", async ()=>{
+          try{ await navigator.clipboard.writeText(QUALITY + pubEn.join(", ")); }catch(e){}
+          cp.textContent = "コピーした"; cp.classList.add("done");
+          setTimeout(()=>{ cp.textContent = "公開分だけプロンプトをコピー"; cp.classList.remove("done"); }, 1400);
+        });
+        body.appendChild(cp);
+      }
+      card.appendChild(img); card.appendChild(body);
+      grid.appendChild(card);
+    });
+    mount.appendChild(grid);
+  }catch(err){
+    mount.innerHTML = '<p class="gEmpty">ギャラリーは準備中だよ。もう少し待ってね。</p>';
+  }
+}
+loadGallery();
 </script>
 </body>
 </html>
